@@ -57,9 +57,15 @@ const AuthProvider = ({ children }) => {
       if (currentUser?.email) {
         // User is logged in → get JWT from backend
         try {
-          const res = await axios.post("http://localhost:3000/jwt", {
-            email: currentUser.email,
-          });
+          // const res = await axios.post("http://localhost:3000/jwt", {
+          //   email: currentUser.email,
+          // });
+          const res = await axios.post(
+            "https://ai-learning-agent-server.vercel.app/jwt",
+            {
+              email: currentUser.email,
+            },
+          );
           localStorage.setItem("access-token", res.data.token);
         } catch (error) {
           console.error("JWT Error:", error);
